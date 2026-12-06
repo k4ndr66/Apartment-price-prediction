@@ -11,11 +11,11 @@ The notebook [`house_prediction.ipynb`](house_prediction.ipynb) walks through th
 3. **Cleaning and imputation** - missing building types, elevators, floors and number of floors are filled with rules based on the build year and building type; floors and build years are binned.
 4. **Exploratory analysis** - price outliers, distributions, price trends over time, an interactive map, correlation heatmaps.
 5. **Feature engineering** - one-hot encoding, merging highly correlated distance features, correlation-based feature selection (computed on training months only).
-6. **Modelling** - Linear Regression, Random Forest and Gradient Boosted Trees (Spark MLlib), first with default parameters and then tuned with 5-fold cross-validation and grid search. Models are compared by RMSE and R² on the test month.
+6. **Modelling** - Linear Regression, Random Forest and Gradient Boosted Trees (Spark MLlib), first with default parameters and then tuned with a grid search (by default on one validation split of the training months; 5-fold cross-validation with larger grids is available via `QUICK_TUNING = False`). Models are compared by RMSE and R² on the test month.
 
 ## Interactive map
 
-The notebook saves a standalone map to `maps/price_map.html` (open it in a browser). Listings are aggregated into ~1 km grid cells, coloured by median price per m², with a toggle for each city.
+The notebook saves a standalone map to `maps/price_map.html` (open it in a browser). Listings are aggregated into ~1 km grid cells, coloured by median price per m², with city labels and a toggle for each city. It works without a background map; optional base maps (CARTO, Esri) can be switched on in the layer control if the tile servers are reachable from your browser.
 
 GitHub does not run the JavaScript of HTML files, so the map is not displayed inside the repository itself. To show it, either add a screenshot to this README or publish the `maps/` folder with GitHub Pages.
 
@@ -49,7 +49,7 @@ pip install -r requirements.txt
 jupyter notebook house_prediction.ipynb
 ```
 
-The hyperparameter search (3 models x 9 combinations x 5 folds) takes several minutes on the full data. Spark runs locally; no cluster is needed.
+Hyperparameter tuning is the slowest step. With `QUICK_TUNING = True` (default) it uses one validation split and small grids; with `False` it runs 5-fold cross-validation over larger grids, which can take an hour or more on a laptop. The notebook prints the time spent on each model. Spark runs locally; no cluster is needed.
 
 ## Limitations and next steps
 
